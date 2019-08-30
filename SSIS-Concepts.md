@@ -1,4 +1,5 @@
 ## ETL Process
+## SSIS Design patterns - Based on each version
 ## SSIS - Package deployment model vs Project Deployment model
 ## Load data from Excel - Load multiple Excel files 
 1. Suppose Excel has multiple columns, for example Customer and his order details. Here the excel sheet has duplicate customers, from this just load those customers into a master table "Customer" and use that ID as reference for other data obviously of ORDER data.
