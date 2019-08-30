@@ -1,0 +1,54 @@
+	• Data protection laws? Are these are different based on area?
+	• Why we need to upgrade to latest versions?
+		○ One reason, the older s/w might not take the full advantage of latest hardware capabilities (i.e., the support has been stopped for these older versions, ex: MS has stopped supporting for 2000 and 2005 )
+
+	• SQL Server 2000 and 2005 no longer supported by Microsoft, this lack of support means your database may be vulnerable to security attacks.
+	• You can not migrate a database into Azure SQL Database from SQL Server 2000 or 2005
+	• You can upgrade 2005 to 20017 directly but
+		○ To upgrade from 2000, you must first upgrade to SQL Server 2008
+
+Microsoft Assessment and Planning toolkit (MAP):
+Auditing current databases landscape and assessing how databases are used will guide you towards an appropriate upgrade solution.
+
+To document your SQL Server database:
+Part 1 - Microsoft Assessment and Planning Toolkit Overview
+
+
+Suppose in your organization there are couple of unsupported database servers (Microsoft is not providing any support i.e., it is not releasing security patches…etc.,), and the management is OK with the upgrade.
+
+What are available options to upgrade (we can call it as UPGRADE PATH)?
+
+Available upgrade PATHS for different versions:
+	If we want upgrade SQL Server 2000 Databases, you need to perform an interim upgrade to SQL Server 2008, before upgrading to latest version.
+	
+	Backup and Restore:
+		○ You can use the backup and restore option on any version of SQL Server from 2005 through 2016.
+		○ You can not backup and restore any of the system databases - master, model, msdb and temp.
+		○ Take the backup of any Source server and restore it on target server. Then change the compatibility of the database.
+		Ex: to change the compatibility of the database to SQL Server 2016
+			ALTER DATABASE <> SET COMPATIBILITY_LEVEL = 130 
+	Ensure that all OBJECTS within the database are supported by the target environment, otherwise you cannot change the compatibility level. You will need to remove any deprecated features.
+	
+	Bulk load:
+	We can use BULK-LOAD operations to copy data into a target database. BCP is an efficient solution for copying large volumes of data.
+	
+	Transactional replication:
+	Replication enables you to upgrade your SQL Server databases. Replication allows you to have mix of versions within the topology. 
+		The Distributor must be the same version of SQL Server as Publisher, or later, 
+			Subscriber can be up to two versions newer or earlier than Publisher.
+		Replication offers two upgrade paths:
+			Side-by-side :
+			In-place : 
+	Availability Groups:
+		○ Always On availability group introduced in SQL Server 2012, you can fail over to a SQL Server 2014 or higher Secondary.
+		○ Your primary must be running SQL Server 2012 SP2 or later and failover can be manual or automatic.
+		○ Once you have failed over to a later version, and the older version of SQL Server becomes Secondary server, it cannot receive changes from Primary.
+		
+	Database Mirroring:
+		You can use Database mirroring to upgrade principals running SQL Server 2008 SP3,
+		SQL Server 2008 R2 SP2 or higher, to a mirror that is SQL Server 20014 or later.
+	Log shipping:
+		Log shipping can be used to upgrade if the principals is running SQL Server 2008 R2 SP2 or higher, to a secondary running SQL Server 2014 or higher.
+	
+	Data Migration Assistant (DMA):
+	It supports database upgrades from SQL Server 2005 onwards.
