@@ -13,6 +13,12 @@ Auditing current databases landscape and assessing how databases are used will g
 To document your SQL Server database:
 Part 1 - Microsoft Assessment and Planning Toolkit Overview
 
+Microsoft Assessment and Planning toolkit (MAP)
+Data Migration Assistant (DMA)
+Database Experimentation Assistant (DEA)
+
+Understand what is A/B testing?
+
 
 Suppose in your organization there are couple of unsupported database servers (Microsoft is not providing any support i.e., it is not releasing security patches…etc.,), and the management is OK with the upgrade.
 
