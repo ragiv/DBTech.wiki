@@ -9,3 +9,6 @@
 We have to add a new Column to the Stage table and update hash value 
 Example:
 
+
+#What is SSIS Framework?
+#What is SSIS Design patterns?
